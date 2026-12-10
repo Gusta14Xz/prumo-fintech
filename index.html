@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prumo · Resumo do mês</title>
+  <meta name="description" content="Prumo: app de educação e organização financeira. Resumo de receitas, despesas e metas do mês.">
+  <meta name="theme-color" content="#0A1119">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+  <!-- Fontes da identidade visual (Sora e Manrope). Sem internet, o CSS usa fontes do sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700&display=swap">
+
+  <!-- Estilos: Tailwind CSS ja gerado em arquivo local (abre sem instalar nada) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen">
+
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ambar focus:px-4 focus:py-2 focus:font-bold focus:text-fundo">Pular para o conteúdo</a>
+
+  <div class="lg:flex">
+
+    <!-- Controle do menu no celular (sem JavaScript: checkbox + label) -->
+    <input type="checkbox" id="abrir-menu" class="peer sr-only">
+
+    <!-- ===================== Barra superior (celular e tablet) ===================== -->
+    <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-borda bg-superficie px-4 lg:hidden">
+      <a href="#" class="flex items-center gap-2.5" aria-label="Prumo, página inicial">
+        <svg width="28" height="28" class="size-7" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v9" stroke="#2CBAAE" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 10.5l7.5 9.5L16 30.5 8.5 20z" fill="#2CBAAE"/></svg>
+        <span class="font-display text-[22px] font-bold tracking-[-0.02em]">prumo</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="#" class="botao-principal h-10 px-3 sm:px-4">
+          <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="sr-only sm:not-sr-only">Novo gasto</span>
+        </a>
+        <label for="abrir-menu" class="flex size-10 cursor-pointer items-center justify-center rounded-xl border border-borda text-texto-2 hover:text-texto peer-focus-visible:outline-2" aria-label="Abrir menu">
+          <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </label>
+      </div>
+    </header>
+
+    <!-- Fundo escuro atrás do menu aberto no celular (clicar fecha o menu) -->
+    <label for="abrir-menu" class="fixed inset-0 z-40 hidden cursor-pointer bg-black/60 peer-checked:block lg:hidden" aria-hidden="true"></label>
+
+    <!-- ============================== Menu lateral ============================== -->
+    <aside class="fixed inset-y-0 left-0 z-50 flex w-[248px] -translate-x-full flex-col justify-between overflow-y-auto border-r border-borda bg-superficie px-5 py-7 transition-transform duration-300 peer-checked:translate-x-0 lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:shrink-0 lg:translate-x-0" aria-label="Menu principal">
+      <div class="flex flex-col gap-7">
+        <div class="flex items-center justify-between px-2">
+          <a href="#" class="flex items-center gap-2.5" aria-label="Prumo, página inicial">
+            <svg width="28" height="28" class="size-7" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v9" stroke="#2CBAAE" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 10.5l7.5 9.5L16 30.5 8.5 20z" fill="#2CBAAE"/></svg>
+            <span class="font-display text-[22px] font-bold tracking-[-0.02em]">prumo</span>
+          </a>
+          <label for="abrir-menu" class="flex size-9 cursor-pointer items-center justify-center rounded-lg text-texto-2 hover:text-texto lg:hidden" aria-label="Fechar menu">
+            <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </label>
+        </div>
+
+        <a href="#" class="botao-principal w-full">
+          <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Novo gasto
+        </a>
+
+        <nav aria-label="Seções">
+          <ul class="flex flex-col gap-1">
+            <li>
+              <a href="#" class="item-menu item-menu-ativo" aria-current="page">
+                <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                Resumo
+              </a>
+            </li>
+            <li>
+              <a href="#" class="item-menu">
+                <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+                Lançamentos
+              </a>
+            </li>
+            <li>
+              <a href="#" class="item-menu">
+                <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+                Metas
+              </a>
+            </li>
+            <li>
+              <a href="#" class="item-menu">
+                <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>
+                Dívidas
+              </a>
+            </li>
+            <li>
+              <a href="#" class="item-menu">
+                <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+                Categorias
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-4">
+        <a href="#" class="item-menu">
+          <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          Configurações
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl bg-superficie-2 p-3 hover:bg-borda">
+          <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-marinho text-[13px] font-extrabold">LM</span>
+          <span class="flex min-w-0 flex-col">
+            <span class="text-[15px] font-bold leading-5">Lucas Martins</span>
+            <span class="text-[13px] text-texto-2">Ver perfil</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================== Conteúdo ============================== -->
+    <main id="conteudo" class="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+      <div class="mx-auto flex max-w-[1200px] flex-col gap-6">
+
+        <!-- Cabeçalho -->
+        <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 class="font-display text-[26px] font-semibold leading-9 tracking-[-0.01em] sm:text-[28px]">Olá, Lucas</h1>
+            <p class="text-[15px] text-texto-2">Este é o resumo de outubro de 2026.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <nav class="flex h-11 flex-1 items-center justify-between gap-1 rounded-xl border border-borda bg-superficie px-1 sm:flex-none" aria-label="Mês do resumo">
+              <a href="#" class="flex size-9 items-center justify-center rounded-lg text-texto-2 hover:bg-superficie-2 hover:text-texto" aria-label="Mês anterior">
+                <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </a>
+              <span class="min-w-[116px] text-center text-sm font-bold">Outubro 2026</span>
+              <a href="#" class="flex size-9 items-center justify-center rounded-lg text-texto-2 hover:bg-superficie-2 hover:text-texto" aria-label="Próximo mês">
+                <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </nav>
+            <a href="#" class="relative flex size-11 shrink-0 items-center justify-center rounded-xl border border-borda bg-superficie text-texto-2 hover:text-texto" aria-label="Notificações (1 nova)">
+              <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="absolute right-2.5 top-2.5 size-2 rounded-full bg-coral ring-2 ring-superficie"></span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Situação do mês (KPIs) -->
+        <section class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6" aria-label="Situação do mês">
+          <article class="card flex flex-col gap-3 px-5 py-5 xl:px-6">
+            <div class="flex items-center gap-2.5">
+              <span class="caixa-icone size-9 bg-verde-suave text-verde">
+                <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M17 17H7V7"/></svg>
+              </span>
+              <h2 class="text-[15px] font-bold text-texto-2">Receitas</h2>
+            </div>
+            <p class="valor whitespace-nowrap font-display text-2xl font-semibold leading-9 xl:text-[28px]">R$ 3.850,00</p>
+            <p class="text-[13px] text-texto-2">2 entradas no mês</p>
+          </article>
+
+          <article class="card flex flex-col gap-3 px-5 py-5 xl:px-6">
+            <div class="flex items-center gap-2.5">
+              <span class="caixa-icone size-9 bg-coral-suave text-coral">
+                <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+              <h2 class="text-[15px] font-bold text-texto-2">Despesas</h2>
+            </div>
+            <p class="valor whitespace-nowrap font-display text-2xl font-semibold leading-9 xl:text-[28px]">R$ 2.744,15</p>
+            <p class="text-[13px] text-texto-2">23 lançamentos no mês</p>
+          </article>
+
+          <article class="card flex flex-col gap-3 px-5 py-5 xl:px-6">
+            <div class="flex items-center gap-2.5">
+              <span class="caixa-icone size-9 bg-superficie-2 text-texto">
+                <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M6 6V4.5A1.5 1.5 0 0 1 7.5 3H17"/></svg>
+              </span>
+              <h2 class="text-[15px] font-bold text-texto-2">Saldo do mês</h2>
+            </div>
+            <p class="valor whitespace-nowrap font-display text-2xl font-semibold leading-9 xl:text-[28px]">R$ 1.105,85</p>
+            <p class="text-[13px] text-texto-2"><strong class="font-bold text-texto">28,7%</strong> da receita ainda livre</p>
+          </article>
+        </section>
+
+        <!-- Gráfico por categoria e últimos lançamentos -->
+        <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+
+          <section class="card flex flex-col gap-6 p-5 sm:p-6 xl:col-span-7" aria-labelledby="titulo-categorias">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="titulo-categorias" class="font-display text-xl font-semibold leading-7">Despesas por categoria</h2>
+              <span class="text-[13px] text-texto-2">Outubro de 2026</span>
+            </div>
+
+            <div class="flex flex-1 flex-col items-center gap-8 sm:flex-row xl:gap-6 2xl:gap-8">
+              <figure class="relative size-[220px] shrink-0 sm:size-[232px] xl:size-[200px] 2xl:size-[232px]">
+                <svg width="220" height="220" class="size-full -rotate-90" viewBox="0 0 220 220" role="img" aria-label="Gráfico de rosca das despesas: Moradia 45,6%, Alimentação 27,1%, Transporte 10,4%, Lazer 7,2%, Saúde 5,6% e Outros 4,1%.">
+                  <g fill="none" stroke-width="26">
+                    <circle class="stroke-moradia" cx="110" cy="110" r="88" stroke-dasharray="248.86 304.06" stroke-dashoffset="0"/>
+                    <circle class="stroke-alimentacao" cx="110" cy="110" r="88" stroke-dasharray="146.58 406.34" stroke-dashoffset="-251.86"/>
+                    <circle class="stroke-transporte" cx="110" cy="110" r="88" stroke-dasharray="54.71 498.21" stroke-dashoffset="-401.44"/>
+                    <circle class="stroke-lazer" cx="110" cy="110" r="88" stroke-dasharray="37.08 515.84" stroke-dashoffset="-459.15"/>
+                    <circle class="stroke-saude" cx="110" cy="110" r="88" stroke-dasharray="28.03 524.89" stroke-dashoffset="-499.22"/>
+                    <circle class="stroke-outros" cx="110" cy="110" r="88" stroke-dasharray="19.67 533.25" stroke-dashoffset="-530.25"/>
+                  </g>
+                </svg>
+                <figcaption class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="rotulo text-texto-2">Total</span>
+                  <span class="valor whitespace-nowrap font-display text-[22px] font-semibold xl:text-xl 2xl:text-[22px]">R$ 2.744,15</span>
+                </figcaption>
+              </figure>
+
+              <ul class="w-full flex-1 divide-y divide-borda text-sm" aria-label="Legenda do gráfico">
+                <li class="flex items-center gap-3 py-2.5">
+                  <span class="size-2.5 shrink-0 rounded-[3px] bg-moradia" aria-hidden="true"></span>
+                  <span class="min-w-0 flex-1 truncate font-semibold">Moradia</span>
+                  <span class="valor whitespace-nowrap font-bold">R$ 1.250,00</span>
+                  <span class="valor w-11 shrink-0 text-right text-texto-2">45,6%</span>
+                </li>
+                <li class="flex items-center gap-3 py-2.5">
+                  <span class="size-2.5 shrink-0 rounded-[3px] bg-alimentacao" aria-hidden="true"></span>
+                  <span class="min-w-0 flex-1 truncate font-semibold">Alimentação</span>
+                  <span class="valor whitespace-nowrap font-bold">R$ 742,35</span>
+                  <span class="valor w-11 shrink-0 text-right text-texto-2">27,1%</span>
+                </li>
+                <li class="flex items-center gap-3 py-2.5">
+                  <span class="size-2.5 shrink-0 rounded-[3px] bg-transporte" aria-hidden="true"></span>
+                  <span class="min-w-0 flex-1 truncate font-semibold">Transporte</span>
+                  <span class="valor whitespace-nowrap font-bold">R$ 286,40</span>
+                  <span class="valor w-11 shrink-0 text-right text-texto-2">10,4%</span>
+                </li>
+                <li class="flex items-center gap-3 py-2.5">
+                  <span class="size-2.5 shrink-0 rounded-[3px] bg-lazer" aria-hidden="true"></span>
+                  <span class="min-w-0 flex-1 truncate font-semibold">Lazer</span>
+                  <span class="valor whitespace-nowrap font-bold">R$ 198,90</span>
+                  <span class="valor w-11 shrink-0 text-right text-texto-2">7,2%</span>
+                </li>
+                <li class="flex items-center gap-3 py-2.5">
+                  <span class="size-2.5 shrink-0 rounded-[3px] bg-saude" aria-hidden="true"></span>
+                  <span class="min-w-0 flex-1 truncate font-semibold">Saúde</span>
+                  <span class="valor whitespace-nowrap font-bold">R$ 154,00</span>
+                  <span class="valor w-11 shrink-0 text-right text-texto-2">5,6%</span>
+                </li>
+                <li class="flex items-center gap-3 py-2.5">
+                  <span class="size-2.5 shrink-0 rounded-[3px] bg-outros" aria-hidden="true"></span>
+                  <span class="min-w-0 flex-1 truncate font-semibold">Outros</span>
+                  <span class="valor whitespace-nowrap font-bold">R$ 112,50</span>
+                  <span class="valor w-11 shrink-0 text-right text-texto-2">4,1%</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="card flex flex-col gap-2 p-5 sm:p-6 xl:col-span-5" aria-labelledby="titulo-lancamentos">
+            <div class="flex items-baseline justify-between gap-3">
+              <h2 id="titulo-lancamentos" class="font-display text-xl font-semibold leading-7">Últimos lançamentos</h2>
+              <a href="#" class="shrink-0 text-sm font-bold text-verde hover:underline">Ver histórico</a>
+            </div>
+
+            <ul class="divide-y divide-borda">
+              <li class="flex items-center gap-3.5 py-3">
+                <span class="caixa-icone size-10 bg-superficie-2 text-alimentacao">
+                  <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[15px] font-semibold">Mercado — compras da semana</p>
+                  <p class="text-[13px] text-texto-2">Alimentação · hoje</p>
+                </div>
+                <p class="valor shrink-0 whitespace-nowrap text-[15px] font-bold text-coral">−R$ 89,90</p>
+              </li>
+              <li class="flex items-center gap-3.5 py-3">
+                <span class="caixa-icone size-10 bg-superficie-2 text-transporte">
+                  <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[15px] font-semibold">Corrida até a faculdade</p>
+                  <p class="text-[13px] text-texto-2">Transporte · hoje</p>
+                </div>
+                <p class="valor shrink-0 whitespace-nowrap text-[15px] font-bold text-coral">−R$ 18,40</p>
+              </li>
+              <li class="flex items-center gap-3.5 py-3">
+                <span class="caixa-icone size-10 bg-superficie-2 text-saude">
+                  <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[15px] font-semibold">Farmácia</p>
+                  <p class="text-[13px] text-texto-2">Saúde · 12 out</p>
+                </div>
+                <p class="valor shrink-0 whitespace-nowrap text-[15px] font-bold text-coral">−R$ 42,70</p>
+              </li>
+              <li class="flex items-center gap-3.5 py-3">
+                <span class="caixa-icone size-10 bg-superficie-2 text-alimentacao">
+                  <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[15px] font-semibold">Almoço</p>
+                  <p class="text-[13px] text-texto-2">Alimentação · 12 out</p>
+                </div>
+                <p class="valor shrink-0 whitespace-nowrap text-[15px] font-bold text-coral">−R$ 24,00</p>
+              </li>
+              <li class="flex items-center gap-3.5 pt-3">
+                <span class="caixa-icone size-10 bg-superficie-2 text-lazer">
+                  <svg width="20" height="20" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[15px] font-semibold">Cinema</p>
+                  <p class="text-[13px] text-texto-2">Lazer · 12 out</p>
+                </div>
+                <p class="valor shrink-0 whitespace-nowrap text-[15px] font-bold text-coral">−R$ 56,00</p>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Destaques: meta e próximo vencimento -->
+        <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+          <section class="card flex flex-wrap items-center gap-x-5 gap-y-4 px-5 py-5 sm:px-6 xl:col-span-6 2xl:col-span-7" aria-label="Meta em destaque">
+            <span class="caixa-icone size-12 rounded-xl bg-ambar-suave text-ambar">
+              <svg width="24" height="24" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>
+            </span>
+            <div class="flex min-w-[220px] flex-1 flex-col gap-2.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h2 class="text-base font-bold">Reserva de emergência</h2>
+                <p class="valor text-[13px] text-texto-2"><strong class="font-bold text-texto">R$ 4.200</strong> de R$ 10.000 · 42%</p>
+              </div>
+              <div class="h-2 overflow-hidden rounded bg-superficie-2" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
+                <div class="h-full w-[42%] rounded bg-ambar"></div>
+              </div>
+            </div>
+            <a href="#" class="text-sm font-bold text-verde hover:underline">Ver metas</a>
+          </section>
+
+          <section class="card flex items-center gap-4 px-5 py-5 sm:px-6 xl:col-span-6 2xl:col-span-5" aria-label="Próximo vencimento">
+            <span class="caixa-icone size-12 rounded-xl bg-coral-suave text-coral">
+              <svg width="24" height="24" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <h2 class="text-base font-bold">Financiamento da moto</h2>
+              <p class="text-[13px] text-texto-2">Parcela 19 de 36 · vence em 20/10</p>
+            </div>
+            <p class="valor shrink-0 whitespace-nowrap text-base font-bold">R$ 389,90</p>
+          </section>
+        </div>
+
+        <footer class="pb-2 pt-2 text-center text-xs text-texto-3">
+          Prumo · educação e organização financeira · Projeto Fintech FIAP
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
