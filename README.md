@@ -2,8 +2,9 @@
 
 Tela do **Prumo**, app de educação e organização financeira do Projeto Fintech da FIAP (Análise e Desenvolvimento de Sistemas).
 
-**Aluno:** Gustavo Pontarollo da Rosa · **RM:** 574627
-**Atividade:** Fase 4 · Muito estilo sem sofrimento e Rede Social dos Desenvolvedores
+- **Aluno:** Gustavo Pontarollo da Rosa
+- **RM:** 574627
+- **Atividade:** Fase 4 · Muito estilo sem sofrimento e Rede Social dos Desenvolvedores
 
 A tela **Resumo** mostra a situação do mês do usuário: receitas, despesas e saldo, o gráfico de despesas por categoria, os últimos lançamentos, a meta de reserva de emergência e a próxima parcela a vencer. Ela foi recriada a partir das telas desenhadas no Figma.
 
