@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Prumo · Projeto Fintech
+   Fonte do Tailwind CSS v4. O arquivo css/style.css e gerado a partir deste.
+   Padroes da identidade visual (os mesmos do Figma) ficam todos aqui.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* Fontes: Sora para titulos e valores, Manrope para textos */
+  --font-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+
+  /* Base (azul-marinho, 214 graus) */
+  --color-fundo: #0A1119;
+  --color-superficie: #131B26;
+  --color-superficie-2: #1C2531;
+  --color-borda: #2C3644;
+  --color-borda-forte: #3A4656;
+  --color-texto: #EEF2F6;
+  --color-texto-2: #A6B1BF;
+  --color-texto-3: #818D9C;
+
+  /* Marca e significado */
+  --color-verde: #2CBAAE;          /* marca, receitas, item ativo, foco */
+  --color-verde-suave: #123633;
+  --color-marinho: #183862;
+  --color-ambar: #F6A131;          /* botao principal, metas e conquistas */
+  --color-ambar-suave: #372610;
+  --color-coral: #F27263;          /* despesas, vencimentos, excluir */
+  --color-coral-suave: #3B1A16;
+
+  /* Categorias de despesa (mesmas cores no grafico, na legenda e nos icones) */
+  --color-moradia: #1E9E93;
+  --color-alimentacao: #9085E9;
+  --color-transporte: #A8922A;
+  --color-lazer: #5895E4;
+  --color-saude: #D55181;
+  --color-outros: #6A7686;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-fundo font-sans text-texto antialiased;
+  }
+  /* Valores em dinheiro alinhados (digitos com a mesma largura) */
+  .valor {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Card padrao: usado em todos os blocos do conteudo */
+  .card {
+    @apply rounded-2xl border border-borda bg-superficie;
+  }
+
+  /* Legenda em caixa alta */
+  .rotulo {
+    @apply text-xs font-bold uppercase tracking-[0.08em] text-texto-3;
+  }
+
+  /* Itens do menu lateral */
+  .item-menu {
+    @apply flex h-11 items-center gap-3 rounded-[10px] px-3 font-semibold text-texto-2 transition-colors hover:bg-superficie-2 hover:text-texto;
+  }
+  .item-menu-ativo {
+    @apply bg-verde-suave font-bold text-verde hover:bg-verde-suave hover:text-verde;
+  }
+
+  /* Caixa de icone (KPIs, lancamentos, destaques) */
+  .caixa-icone {
+    @apply flex shrink-0 items-center justify-center rounded-[10px];
+  }
+
+  /* Botao principal (ambar) */
+  .botao-principal {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-ambar px-5 font-extrabold text-fundo transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambar;
+  }
+}
